@@ -1,0 +1,201 @@
+{
+  "name": "Hyraft",
+  "scopeName": "source.hyr",
+  "fileTypes": ["hext"],
+  "patterns": [
+    {
+      "name": "comment.block.html.hyr",
+      "begin": "<!--",
+      "beginCaptures": {
+        "0": { "name": "punctuation.definition.comment.begin.html" }
+      },
+      "end": "-->",
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.comment.end.html" }
+      },
+      "patterns": [
+        {
+          "match": ".+?",
+          "name": "comment.content.html"
+        }
+      ]
+    },
+    {
+      "name": "meta.tag.metadata.hyr",
+      "begin": "<(metadata)(\\s+)(html)",
+      "beginCaptures": {
+        "0": { "name": "punctuation.definition.tag.begin.hyr" },
+        "1": { "name": "entity.name.tag.metadata.hyr" },
+        "2": { "name": "text.whitespace.hyr" },
+        "3": { "name": "entity.other.attribute-name.language.hyr" }
+      },
+      "end": "</(metadata)>",
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.tag.end.hyr" },
+        "1": { "name": "entity.name.tag.metadata.hyr" }
+      },
+      "patterns": [
+        { 
+          "include": "text.html.basic" 
+        },
+        {
+          "name": "meta.interpolation.ruby.hyr",
+          "begin": "\\[\\.",
+          "beginCaptures": { 
+            "0": { "name": "punctuation.definition.interpolation.begin.hyr" } 
+          },
+          "end": "\\.\\]",
+          "endCaptures": { 
+            "0": { "name": "punctuation.definition.interpolation.end.hyr" } 
+          },
+          "patterns": [
+            { "include": "source.ruby" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "meta.tag.displayer.hyr",
+      "begin": "<(displayer)(\\s+)(html)",
+      "beginCaptures": {
+        "0": { "name": "punctuation.definition.tag.begin.hyr" },
+        "1": { "name": "entity.name.tag.displayer.hyr" },
+        "2": { "name": "text.whitespace.hyr" },
+        "3": { "name": "entity.other.attribute-name.language.hyr" }
+      },
+      "end": "</(displayer)>",
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.tag.end.hyr" },
+        "1": { "name": "entity.name.tag.displayer.hyr" }
+      },
+      "patterns": [
+        { 
+          "include": "text.html.basic" 
+        },
+        {
+          "name": "meta.interpolation.ruby.hyr",
+          "begin": "\\[\\.",
+          "beginCaptures": { 
+            "0": { "name": "punctuation.definition.interpolation.begin.hyr" } 
+          },
+          "end": "\\.\\]",
+          "endCaptures": { 
+            "0": { "name": "punctuation.definition.interpolation.end.hyr" } 
+          },
+          "patterns": [
+            { "include": "source.ruby" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "meta.embedded.block.ruby.hyr",
+      "begin": "<(transmuter)(\\s+)(rb)",
+      "beginCaptures": {
+        "0": { "name": "punctuation.definition.tag.begin.hyr" },
+        "1": { "name": "entity.name.tag.transmuter.hyr" },
+        "2": { "name": "text.whitespace.hyr" },
+        "3": { "name": "entity.other.attribute-name.language.hyr" }
+      },
+      "end": "</(transmuter)>",
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.tag.end.hyr" },
+        "1": { "name": "entity.name.tag.transmuter.hyr" }
+      },
+      "patterns": [
+        {
+          "name": "meta.embedded.html.ruby.hyr",
+          "begin": "<html>",
+          "beginCaptures": {
+            "0": { "name": "entity.name.tag.html.embedded.hyr" }
+          },
+          "end": "</html>",
+          "endCaptures": {
+            "0": { "name": "entity.name.tag.html.embedded.hyr" }
+          },
+          "contentName": "text.html.basic",
+          "patterns": [
+            { 
+              "include": "text.html.basic" 
+            },
+            {
+              "name": "meta.interpolation.ruby.embedded.hyr",
+              "begin": "#\\{",
+              "beginCaptures": { 
+                "0": { "name": "punctuation.section.embedded.begin.ruby" } 
+              },
+              "end": "\\}",
+              "endCaptures": { 
+                "0": { "name": "punctuation.section.embedded.end.ruby" } 
+              },
+              "patterns": [
+                { "include": "source.ruby" }
+              ]
+            }
+          ]
+        },
+        { 
+          "include": "source.ruby" 
+        }
+      ]
+    },
+    {
+      "name": "meta.embedded.block.javascript.hyr",
+      "begin": "<(manifestor)(\\s+)(js)",
+      "beginCaptures": {
+        "0": { "name": "punctuation.definition.tag.begin.hyr" },
+        "1": { "name": "entity.name.tag.manifestor.hyr" },
+        "2": { "name": "text.whitespace.hyr" },
+        "3": { "name": "entity.other.attribute-name.language.hyr" }
+      },
+      "end": "</(manifestor)>",
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.tag.end.hyr" },
+        "1": { "name": "entity.name.tag.manifestor.hyr" }
+      },
+      "contentName": "source.js",
+      "patterns": [
+        { "include": "source.js" }
+      ]
+    },
+    {
+      "name": "meta.tag.style.hyr",
+      "begin": "<(style)",
+      "beginCaptures": {
+        "0": { "name": "punctuation.definition.tag.begin.hyr" },
+        "1": { "name": "entity.name.tag.style.hyr" }
+      },
+      "end": "/>",
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.tag.end.hyr" }
+      },
+      "patterns": [
+        {
+          "name": "entity.other.attribute-name.src.hyr",
+          "match": "\\bsrc\\b"
+        },
+        {
+          "name": "punctuation.separator.key-value.hyr",
+          "match": "="
+        },
+        {
+          "name": "string.quoted.double.hyr",
+          "begin": "\"",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.string.begin.hyr" }
+          },
+          "end": "\"",
+          "endCaptures": {
+            "0": { "name": "punctuation.definition.string.end.hyr" }
+          },
+          "patterns": [
+            {
+              "match": "[^\"]+",
+              "name": "string.content.hyr"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

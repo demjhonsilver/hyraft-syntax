@@ -1,0 +1,38 @@
+{
+  "comments": {
+    "blockComment": ["<!--", "-->"]
+  },
+  "brackets": [
+    ["{", "}"],
+    ["[", "]"],
+    ["(", ")"],
+    ["\"", "\""],
+    ["'", "'"]
+  ],
+  "autoClosingPairs": [
+    { "open": "{", "close": "}", "notIn": ["string", "comment"] },
+    { "open": "[", "close": "]", "notIn": ["string", "comment"] },
+    { "open": "(", "close": ")", "notIn": ["string", "comment"] },
+    { "open": "\"", "close": "\"", "notIn": ["string", "comment"] },
+    { "open": "'", "close": "'", "notIn": ["string", "comment"] },
+    { "open": "<!--", "close": "-->", "notIn": ["string"] }
+  ],
+  "surroundingPairs": [
+    { "open": "{", "close": "}" },
+    { "open": "[", "close": "]" },
+    { "open": "(", "close": ")" },
+    { "open": "\"", "close": "\"" },
+    { "open": "'", "close": "'" },
+    { "open": "<!--", "close": "-->" }
+  ],
+  "indentationRules": {
+    "increaseIndentPattern": "(?x)\n^\n(?!.*\\*/)\n.*\n\\b(if|else|for|while|def|class|module|begin|case|unless|until|do)\\b\n(?!.*[;:]\\s*$)\n|\n^\\s.*\n<(metadata|displayer|transmuter|manifestor)\\s+[^>]*>\n|\n^\\s*\n<\\.\\s*\\w+\\s*>\n|\n\\{\\s*$\n|\n\\[\\s*$\n|\n\\(\\s*$\n",
+    "decreaseIndentPattern": "(?x)\n^\n\\s*\n\\b(end|else|elsif|when|rescue|ensure)\\b\n|\n^\\s*\n</(metadata|displayer|transmuter|manifestor)>\n|\n^\\s*\n\\.\\]\\s*$\n|\n^\\s*\n\\}\\s*$\n|\n^\\s*\n\\]\\s*$\n|\n^\\s*\n\\)\\s*$\n"
+  },
+  "folding": {
+    "markers": {
+      "start": "^\\s*<(metadata|displayer|transmuter|manifestor)\\b",
+      "end": "^\\s*</(metadata|displayer|transmuter|manifestor)>"
+    }
+  }
+}

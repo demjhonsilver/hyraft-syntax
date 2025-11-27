@@ -1,0 +1,82 @@
+{
+  "name": "hyraft",
+  "displayName": "Hyraft",
+  "description": "Hyraft (.hyr) files",
+  "version": "0.1.1",
+  "publisher": "hyraft",
+  "author": {
+    "name": "Demjhon Silver",
+    "url": "https://github.com/demjhonsilver"
+  },
+  "homepage": "https://github.com/demjhonsilver/hyraft-syntax#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/demjhonsilver/hyraft-syntax.git"
+  },
+  "bugs": {
+    "url": "https://github.com/demjhonsilver/hyraft-syntax/issues"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "keywords": [
+    "hyraft",
+    "hyr",
+    "ruby",
+    "html",
+    "javascript",
+    "template",
+    "syntax",
+    "embedded"
+  ],
+  "icon": "images/logo.png",
+  "contributes": {
+    "languages": [
+      {
+        "id": "hyr",
+        "aliases": ["Hyraft", "hyr", "Hyraft Template"],
+        "extensions": [".hyr"],
+        "firstLine": "^<metadata html>|^<displayer html>|^<transmuter rb>|^<manifestor js>",
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./images/icon.png",
+          "dark": "./images/icon.png"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "hyr",
+        "scopeName": "source.hyr",
+        "path": "./syntaxes/hyr.tmLanguage.json",
+        "embeddedLanguages": {
+          "meta.embedded.ruby.hyr": "ruby",
+          "meta.embedded.js.hyr": "javascript",
+          "text.html.basic": "html",
+          "source.ruby": "ruby",
+          "source.js": "javascript",
+          "meta.interpolation.ruby.hyr": "ruby",
+          "meta.interpolation.ruby.embedded.hyr": "ruby"
+        }
+      }
+    ],
+    "snippets": [
+      {
+        "language": "hyr",
+        "path": "./snippets/hyr.code-snippets"
+      }
+    ]
+  },
+  "scripts": {
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "vsce": "^2.15.0"
+  },
+  "license": "MIT"
+}

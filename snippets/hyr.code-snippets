@@ -1,0 +1,98 @@
+{
+  "Hyraft Template": {
+    "prefix": "hyr-template",
+    "body": [
+      "<metadata html>",
+      "  <title>[.page_title.]</title>",
+      "  <meta name=\"description\" content=\"[.page_description.]\">",
+      "",
+      "<script type=\"application/ld+json\">",
+      "{",
+      "  \"@context\": \"https://schema.org\",",
+      "  \"@type\": \"Webpage\",",
+      "}",
+      "</script>",
+      "</metadata>",
+      "",
+      "<displayer html>",
+      "  <div class=\"container\">",
+      "    <h1>[.page_title.]</h1>",
+      "    <p>[.page_description.]</p>",
+      "    $1",
+      "  </div>",
+      "</displayer>",
+      "",
+      "<transmuter rb>",
+      "def page_title = @page_title || \"${2:Page Title}\"",
+      "def page_description = @page_description || \"${3:Page Description}\"",
+      "",
+      "$0",
+      "</transmuter>",
+      "",
+      "<manifestor js>",
+      "document.addEventListener('DOMContentLoaded', () => {",
+      "  ${9:// Add your JavaScript logic here}",
+      "});",
+      "</manifestor>",
+      "",
+      "<style src=\"${10:/styles/css/main.css}\" />"
+    ],
+    "description": "Complete Hyraft template with metadata, display, Ruby logic, and JavaScript"
+  },
+  "Hyraft HTML Method": {
+    "prefix": "hyr-html-method",
+    "body": [
+      "def ${1:method_name}",
+      "  current_${2:variable} = @${2:variable}",
+      "  ",
+      "  <html>",
+      "    <div class=\"${3:container}\">",
+      "      ${4:<!-- HTML content here -->}",
+      "    </div>",
+      "  </html>",
+      "end"
+    ],
+    "description": "Ruby method that returns HTML content"
+  },
+  "Hyraft Component": {
+    "prefix": "hyr-component",
+    "body": [
+      "<metadata html>",
+      "<!-- ${1:meta-tags} component -->",
+      "</metadata>",
+     "",
+      "<displayer html>",
+      "  <div class=\"${2:component-name}\">",
+      "    <component context=\"World\" />",
+      "  </div>",
+      "</displayer>",
+      "",
+      "<transmuter rb>",
+     "",
+      "  def ${4:display_component}(context:)",
+      "   \"<div class='component'>Hello #{context}!</div>\"",
+      "  end",
+     "",
+      "</transmuter>",
+      "",
+      "<manifestor js>",
+     "",
+      "// JavaScript code",
+     "",
+      "</manifestor>",
+      "",
+      "<style src=\"${8:/styles/css/main.css}\" />"
+    ],
+    "description": "Reusable component structure with all sections"
+  },
+  "Hyraft Ruby Interpolation": {
+    "prefix": "hyr-interp",
+    "body": "[.${1:variable}.]",
+    "description": "Hyraft variable interpolation"
+  },
+  "Hyraft Embedded Ruby": {
+    "prefix": "hyr-embed",
+    "body": "#{${1:ruby_code}}",
+    "description": "Embedded ruby code interpolation"
+  }
+}
